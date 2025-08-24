@@ -1,0 +1,115 @@
+html {
+    font-size: 14px;
+    height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #f8f9fa;
+}
+
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: #adb5bd; 
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+
+.form-control {
+    background-color: rgba(33, 37, 41, 0.8); 
+    color: #f8f9fa;
+    border: 1px solid #495057;
+}
+
+    .form-control:focus {
+        background-color: rgba(33, 37, 41, 0.95);
+        color: #f8f9fa;
+        border-color: #0dcaf0; 
+        box-shadow: 0 0 0 0.1rem #f8f9fa, 0 0 0 0.25rem #0dcaf0;
+    }
+
+.btn {
+    border-radius: 0.25rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: #0dcaf0;
+    border-color: #0dcaf0;
+    color: #212529;
+}
+
+    .btn-primary:hover {
+        background-color: #0bbcd9;
+        border-color: #0bbcd9;
+    }
+
+.content-wrapper {
+    flex: 1;
+    padding: 20px 15px;
+}
+
+footer {
+    background-color: rgba(33, 37, 41, 0.8);
+    padding: 10px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    width: 100%;
+    color: #f8f9fa;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem #f8f9fa, 0 0 0 0.25rem #0dcaf0;
+}
+
+
+.navbar {
+    background-color: rgba(33, 37, 41, 0.9); 
+}
+
+    .navbar .nav-link,
+    .navbar .navbar-brand {
+        color: #f8f9fa; 
+        transition: color 0.2s;
+    }
+
+        .navbar .nav-link:hover,
+        .navbar .navbar-brand:hover {
+            color: #0dcaf0; 
+        }
+
+    .navbar .btn {
+        color: #f8f9fa;
+        background-color: #0dcaf0;
+        border-color: #0dcaf0;
+    }
+
+        .navbar .btn:hover {
+            background-color: #0bbcd9;
+            border-color: #0bbcd9;
+            color: #212529; 
+        }

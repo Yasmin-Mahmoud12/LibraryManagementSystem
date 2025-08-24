@@ -1,0 +1,61 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.User>
+
+<h1 class="alert alert-success text-center display-5 mb-4">Users Index</h1>
+
+<div class="d-flex justify-content-between mb-3">
+    <a asp-controller="Users" asp-action="GetCreateView" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Create New
+    </a>
+
+    <form method="get" asp-action="Index" class="d-flex col-md-4">
+        <input type="text" name="search" value="@ViewBag.CurrentSearch" class="form-control me-2" placeholder="Search users..." />
+        <button type="submit" class="btn btn-secondary">
+            <i class="bi bi-search"></i>
+        </button>
+    </form>
+</div>
+
+@if (Model.Any())
+{
+    <table class="table table-bordered table-striped table-hover align-middle text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>@Html.DisplayNameFor(u => u.Id)</th>
+                <th>@Html.DisplayNameFor(u => u.FullName)</th>
+                <th>@Html.DisplayNameFor(u => u.Email)</th>
+                <th>@Html.DisplayNameFor(u => u.ImagePath)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>
+                        <img src="@user.ImagePath" class="img-thumbnail rounded-circle" style="width:5rem; height:5rem;" />
+                    </td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a asp-controller="Users" asp-action="GetDetailsView" asp-route-id="@user.Id" class="btn btn-success" title="Details">
+                                <i class="bi bi-info-circle"></i>
+                            </a>
+                            <a asp-controller="Users" asp-action="GetEditView" asp-route-id="@user.Id" class="btn btn-primary" title="Edit">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-controller="Users" asp-action="GetDeleteView" asp-route-id="@user.Id" class="btn btn-danger" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <h2 class="alert alert-danger text-center">No users available.</h2>
+}

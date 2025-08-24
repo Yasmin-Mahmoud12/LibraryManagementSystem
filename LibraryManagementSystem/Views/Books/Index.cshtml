@@ -1,0 +1,60 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+<h1 class="alert alert-success text-center display-5 mb-4">Books Index</h1>
+
+<div class="d-flex justify-content-between mb-3">
+    <a asp-controller="Books" asp-action="GetCreateView" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Create New Book
+    </a>
+
+
+    <form method="get" asp-action="Index" class="d-flex col-md-4">
+        <input type="text" name="search" value="@ViewBag.CurrentSearch" class="form-control me-2" placeholder="Search books..." />
+        <button type="submit" class="btn btn-secondary">
+            <i class="bi bi-search"></i>
+        </button>
+    </form>
+</div>
+
+@if (Model.Any())
+{
+    <table class="table table-bordered table-striped table-hover align-middle text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>@Html.DisplayNameFor(b => b.Id)</th>
+                <th>@Html.DisplayNameFor(b => b.Title)</th>
+                <th>@Html.DisplayNameFor(b => b.Author)</th>
+                <th>@Html.DisplayNameFor(b => b.PublishedYear)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Id</td>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.PublishedYear</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a asp-controller="Books" asp-action="GetDetailsView" asp-route-id="@book.Id" class="btn btn-success btn-sm" title="Details">
+                                <i class="bi bi-info-circle"></i>
+                            </a>
+                            <a asp-controller="Books" asp-action="GetEditView" asp-route-id="@book.Id" class="btn btn-primary btn-sm" title="Edit">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-controller="Books" asp-action="GetDeleteView" asp-route-id="@book.Id" class="btn btn-danger btn-sm" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <h2 class="alert alert-danger text-center">No books available.</h2>
+}

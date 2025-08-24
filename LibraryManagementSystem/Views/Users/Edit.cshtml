@@ -1,0 +1,58 @@
+﻿@model LibraryManagementSystem.Models.User
+
+<h1 class="alert alert-warning text-center display-6 mb-4">Edit User</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <form method="post" asp-controller="Users" asp-action="EditCurrent" enctype="multipart/form-data" class="border rounded p-4 shadow-sm bg-light">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ImagePath" />
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">@Html.DisplayNameFor(u => u.FullName)</label>
+                <input type="text" asp-for="FullName" class="form-control" placeholder="Enter full name" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">@Html.DisplayNameFor(u => u.Email)</label>
+                <input type="email" asp-for="Email" class="form-control" placeholder="Enter email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">@Html.DisplayNameFor(u => u.ImageFile)</label>
+                <input type="file" asp-for="ImageFile" accept=".png, .jpg, .jpeg" class="form-control" id="userImgFile" onchange="PreviewImage()" />
+            </div>
+
+            <div class="text-center mb-3">
+                <div class="border rounded p-2 d-inline-block bg-white shadow-sm">
+                    <img src="@Model.ImagePath" id="userImg" class="img-thumbnail rounded" style="max-width: 150px; height:auto; object-fit:cover;" alt="User Image" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" asp-controller="Users" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Back to List
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function PreviewImage() {
+            const fileInput = document.getElementById("userImgFile");
+            const imgPreview = document.getElementById("userImg");
+            if(fileInput.files && fileInput.files[0]) {
+                imgPreview.src = URL.createObjectURL(fileInput.files[0]);
+            }
+        }
+    </script>
+}
